@@ -1,0 +1,319 @@
+.interactiveDiagramContainer {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  padding: 1rem;
+  margin: 1rem 0;
+  background-color: var(--ifm-background-surface-color);
+}
+
+.diagramHeader {
+  margin-bottom: 1rem;
+}
+
+.diagramTitle {
+  margin: 0 0 0.5rem 0;
+  color: var(--ifm-color-primary);
+  font-size: 1.25rem;
+}
+
+.diagramDescription {
+  margin: 0;
+  color: var(--ifm-color-content-secondary);
+}
+
+.diagramArea {
+  position: relative;
+  min-height: 300px;
+  border: 1px dashed var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  margin: 1rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+}
+
+.diagramElement {
+  position: absolute;
+  padding: 0.5rem;
+  border: 2px solid var(--ifm-color-emphasis-400);
+  border-radius: 4px;
+  background-color: white;
+  cursor: pointer;
+  transition: all var(--ifm-transition-fast) var(--ifm-easing);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  z-index: 1;
+}
+
+.diagramElement:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  z-index: 2;
+}
+
+.diagramElement.active {
+  border-color: var(--ifm-color-primary);
+  background-color: var(--ifm-color-primary-lightest);
+  transform: scale(1.1);
+  z-index: 3;
+}
+
+.diagramElement.hovered {
+  border-color: var(--ifm-color-secondary);
+}
+
+.elementLabel {
+  font-weight: bold;
+  display: block;
+  text-align: center;
+}
+
+.elementInfo {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 200px;
+  background: white;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 4px;
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+.elementInfo h4 {
+  margin: 0 0 0.5rem 0;
+  color: var(--ifm-color-primary);
+}
+
+.legend {
+  text-align: center;
+  font-style: italic;
+  color: var(--ifm-color-content-secondary);
+  margin-top: 0.5rem;
+}
+
+/* Quiz Component Styles */
+.quizContainer {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  padding: 1.5rem;
+  margin: 1rem 0;
+  background-color: var(--ifm-background-surface-color);
+}
+
+.quizQuestion {
+  margin-bottom: 1.5rem;
+}
+
+.quizQuestion h4 {
+  margin: 0;
+  color: var(--ifm-color-primary);
+}
+
+.quizOptions {
+  margin-bottom: 1.5rem;
+}
+
+.quizOption {
+  padding: 0.75rem;
+  margin: 0.5rem 0;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  cursor: pointer;
+  transition: all var(--ifm-transition-fast) var(--ifm-easing);
+  background-color: white;
+}
+
+.quizOption:hover {
+  background-color: var(--ifm-color-emphasis-100);
+}
+
+.quizOption.selected {
+  border-color: var(--ifm-color-primary);
+  background-color: var(--ifm-color-primary-lightest);
+}
+
+.quizOption.correct {
+  border-color: var(--ifm-color-success);
+  background-color: var(--ifm-color-success-lightest);
+  border-left: 4px solid var(--ifm-color-success);
+}
+
+.quizOption.incorrect {
+  border-color: var(--ifm-color-danger);
+  background-color: var(--ifm-color-danger-lightest);
+  border-left: 4px solid var(--ifm-color-danger);
+}
+
+.optionText {
+  display: block;
+}
+
+.quizActions {
+  text-align: center;
+}
+
+.submitButton {
+  background-color: var(--ifm-color-primary);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--ifm-global-radius);
+  cursor: pointer;
+  font-weight: var(--ifm-font-weight-bold);
+}
+
+.submitButton:hover:not(:disabled) {
+  background-color: var(--ifm-color-primary-dark);
+}
+
+.submitButton:disabled {
+  background-color: var(--ifm-color-emphasis-300);
+  cursor: not-allowed;
+}
+
+.feedback {
+  margin-top: 1rem;
+}
+
+.feedbackText {
+  margin: 0.5rem 0;
+  font-weight: var(--ifm-font-weight-bold);
+}
+
+.resetButton {
+  background-color: var(--ifm-color-secondary);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--ifm-global-radius);
+  cursor: pointer;
+  font-weight: var(--ifm-font-weight-bold);
+}
+
+.resetButton:hover {
+  background-color: var(--ifm-color-secondary-dark);
+}
+
+.explanation {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background-color: var(--ifm-color-info-lightest);
+  border-left: 4px solid var(--ifm-color-info);
+  border-radius: var(--ifm-global-radius);
+}
+
+/* Simulation Component Styles */
+.simulationContainer {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  padding: 1.5rem;
+  margin: 1rem 0;
+  background-color: var(--ifm-background-surface-color);
+}
+
+.simulationHeader {
+  margin-bottom: 1.5rem;
+}
+
+.simulationHeader h3 {
+  margin: 0 0 0.5rem 0;
+  color: var(--ifm-color-primary);
+}
+
+.simulationControls {
+  margin-bottom: 1.5rem;
+}
+
+.controlGroup {
+  margin-bottom: 1rem;
+}
+
+.controlLabel {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: var(--ifm-font-weight-bold);
+  color: var(--ifm-color-content);
+}
+
+.sliderContainer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.slider {
+  flex: 1;
+  height: 0.5rem;
+  border-radius: 5px;
+  background: var(--ifm-color-emphasis-300);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--ifm-color-primary);
+  cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--ifm-color-primary);
+  cursor: pointer;
+}
+
+.sliderValue {
+  min-width: 60px;
+  text-align: center;
+  font-weight: var(--ifm-font-weight-bold);
+  color: var(--ifm-color-primary);
+}
+
+.select, .input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  font-size: 1rem;
+}
+
+.simulationVisualization {
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+  padding-top: 1rem;
+}
+
+.simulationOutput {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: var(--ifm-color-emphasis-100);
+  border-radius: var(--ifm-global-radius);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.875rem;
+  overflow-x: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .diagramArea {
+    min-height: 200px;
+  }
+
+  .elementInfo {
+    width: 150px;
+    font-size: 0.875rem;
+  }
+
+  .sliderContainer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- =============================== GAZEBO REFERENCES =============================== -->
+
+  <!-- Gazebo plugin for the 'base_link' to enable physics -->
+  <gazebo reference="base_link">
+    <material>Gazebo/Blue</material>
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+  </gazebo>
+
+  <!-- IMU Sensor Plugin for the Torso Link -->
+  <gazebo reference="torso_link">
+    <material>Gazebo/Blue</material>
+    <sensor name="imu_sensor" type="imu">
+      <always_on>true</always_on>
+      <update_rate>100.0</update_rate>
+      <visualize>true</visualize>
+      <plugin filename="libgazebo_ros_imu_sensor.so" name="imu_plugin">
+        <ros>
+          <namespace>/imu</namespace>
+          <frame_id>torso_link</frame_id>
+        </ros>
+        <initial_orientation_as_reference>false</initial_orientation_as_reference>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- Camera Sensor Plugin for the Head Link -->
+  <gazebo reference="head_link">
+    <material>Gazebo/White</material>
+    <sensor name="camera_sensor" type="camera">
+      <always_on>true</always_on>
+      <update_rate>30.0</update_rate>
+      <visualize>true</visualize>
+      <camera>
+        <horizontal_fov>1.047</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.1</near>
+          <far>100</far>
+        </clip>
+      </camera>
+      <plugin filename="libgazebo_ros_camera.so" name="camera_plugin">
+        <ros>
+          <namespace>/camera</namespace>
+          <remapping>image_raw:=image</remapping>
+          <remapping>camera_info:=camera_info</remapping>
+          <frame_id>camera_link</frame_id>
+        </ros>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- Link for the camera. Attached rigidly to the head_link -->
+  <link name="camera_link">
+    <visual>
+      <geometry>
+        <box size="0.01 0.05 0.05"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.01 0.05 0.05"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.01"/>
+      <inertia ixx="0.000001" ixy="0.0" ixz="0.0" iyy="0.000001" iyz="0.0" izz="0.000001"/>
+    </inertial>
+  </link>
+
+  <!-- Joint to attach camera_link to head_link -->
+  <joint name="camera_joint" type="fixed">
+    <parent link="head_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.07 0 0" rpy="0 0 0"/>
+  </joint>
+
+</robot>

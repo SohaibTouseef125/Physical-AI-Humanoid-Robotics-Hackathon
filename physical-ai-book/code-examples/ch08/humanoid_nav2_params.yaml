@@ -1,0 +1,80 @@
+# Nav2 Parameter File for Humanoid Robot
+
+# This is a placeholder configuration file for Nav2.
+# Detailed parameters would depend on the specific humanoid model,
+# sensor configuration, and desired navigation behavior.
+
+# General Nav2 parameters
+planner_server:
+  ros__parameters:
+    use_sim_time: True
+    # global_plugins: ["GridBased"] # Example: global planner plugin
+    # GridBased:
+    #   plugin: "nav2_navfn_planner/NavfnPlanner" # Example: NavFn planner
+
+controller_server:
+  ros__parameters:
+    use_sim_time: True
+    # controller_plugins: ["FollowPath"] # Example: controller plugin
+    # FollowPath:
+    #   plugin: "nav2_regulated_pure_pursuit_controller/RegulatedPurePursuitController" # Example: Regulated Pure Pursuit Controller
+
+bt_navigator:
+  ros__parameters:
+    use_sim_time: True
+    default_bt_xml_filename: "behavior_trees/navigate_to_pose_w_replanning_and_recovery.xml" # Example behavior tree
+
+# Amcl for localization (if using a pre-built map)
+amcl:
+  ros__parameters:
+    use_sim_time: True
+    # Set initial pose, map topic, etc.
+    # update_min_d: 0.2
+    # update_min_a: 0.2
+    # resolution: 0.05
+    # transform_tolerance: 0.5
+    # initial_pose_x: 0.0
+    # initial_pose_y: 0.0
+    # initial_pose_a: 0.0
+
+# Map Server (for static maps)
+map_server:
+  ros__parameters:
+    use_sim_time: True
+    # yaml_filename: "path/to/your/map.yaml" # Replace with your map file
+
+# Costmap parameters (global and local)
+# These would be heavily customized for a humanoid, considering its footprint
+# and unique locomotion constraints.
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      # plugins: ["StaticLayer", "ObstacleLayer", "InflationLayer"]
+      # StaticLayer:
+      #   plugin: "nav2_costmap_2d::StaticLayer"
+      #   map_subscribe_topic: map
+      # ObstacleLayer:
+      #   plugin: "nav2_costmap_2d::ObstacleLayer"
+      #   observation_sources: laser_scan_sensor
+      #   laser_scan_sensor: {topic: /scan, max_obstacle_height: 2.0, clearing_radius: 0.46, data_type: LaserScan, marking: true, clearing: true}
+      # InflationLayer:
+      #   plugin: "nav2_costmap_2d::InflationLayer"
+      #   cost_scaling_factor: 10.0
+      #   inflation_radius: 0.5
+      # footprint: "[ [0.1, 0.1], [0.1, -0.1], [-0.1, -0.1], [-0.1, 0.1] ]" # Example footprint
+      # robot_radius: 0.15 # For circular footprint
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      # plugins: ["ObstacleLayer", "InflationLayer"]
+      # ObstacleLayer:
+      #   plugin: "nav2_costmap_2d::ObstacleLayer"
+      #   observation_sources: laser_scan_sensor
+      #   laser_scan_sensor: {topic: /scan, max_obstacle_height: 2.0, clearing_radius: 0.46, data_type: LaserScan, marking: true, clearing: true}
+      # InflationLayer:
+      #   plugin: "nav2_costmap_2d::InflationLayer"
+      #   cost_scaling_factor: 10.0
+      #   inflation_radius: 0.5
+      # footprint: "[ [0.1, 0.1], [0.1, -0.1], [-0.1, -0.1], [-0.1, 0.1] ]" # Example footprint
+      # robot_radius: 0.15 # For circular footprint

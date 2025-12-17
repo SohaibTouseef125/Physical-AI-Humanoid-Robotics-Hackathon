@@ -1,0 +1,34 @@
+# Node.js
+node_modules/
+dist/
+build/
+*.log
+.env*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Docusaurus
+.docusaurus/
+.cache/
+build/
+temp-docusaurus-site/
+coverage/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+*.egg-info/
+
+# IDEs and other tools
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp

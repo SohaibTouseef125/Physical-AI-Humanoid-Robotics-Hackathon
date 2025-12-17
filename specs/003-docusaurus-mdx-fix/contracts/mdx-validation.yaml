@@ -1,0 +1,48 @@
+# Contract: MDX Validation API
+
+## Purpose
+API contract for validating MDX syntax and identifying potential compilation errors before they break the Docusaurus build.
+
+## Endpoints
+
+### POST /api/mdx/validate
+Validates MDX content for syntax errors and compatibility with Docusaurus.
+
+**Request**:
+```json
+{
+  "mdx_content": "string - The MDX content to validate",
+  "file_path": "string - Optional path for context"
+}
+```
+
+**Response (Success)**:
+```json
+{
+  "valid": true,
+  "errors": [],
+  "warnings": []
+}
+```
+
+**Response (Validation Error)**:
+```json
+{
+  "valid": false,
+  "errors": [
+    {
+      "type": "string - Error type (e.g., 'SYNTAX_ERROR', 'UNESCAPED_JSX')",
+      "message": "string - Human-readable error message",
+      "line": "number - Line number where error occurs",
+      "column": "number - Column number where error occurs",
+      "suggestion": "string - Suggested fix"
+    }
+  ],
+  "warnings": []
+}
+```
+
+**Status Codes**:
+- 200: Validation completed successfully
+- 400: Invalid request format
+- 500: Server error during validation

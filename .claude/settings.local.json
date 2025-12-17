@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "SlashCommand(/sp.constitution)",
+      "Bash(source rag_env/bin/activate)",
+      "Bash(pip install -r requirements_minimal.txt)",
+      "Bash(curl -s http://localhost:8000/health/ping)",
+      "mcp__context7__get-library-docs",
+      "Bash(ls:*)",
+      "Bash(npm install remark-math rehype-katex katex)",
+      "Bash(timeout 60s npm run build)",
+      "Bash(.specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks)"
+    ]
+  }
+}

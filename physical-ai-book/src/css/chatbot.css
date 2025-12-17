@@ -1,0 +1,9 @@
+/* Custom CSS for the chatbot widget */
+.chatbot-widget {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+}
+
+/* Additional styles can be added here if needed */

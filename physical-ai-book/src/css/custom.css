@@ -1,0 +1,230 @@
+/* Custom CSS for the Physical AI & Humanoid Robotics book */
+/* Import chatbot styles */
+@import './chatbot.css';
+
+/* Copper and Cyan theme variables */
+:root {
+  --copper-primary: #7a402d;
+  --copper-secondary: #8b4513;
+  --copper-light: #b46040;
+  --copper-dark: #5a301d;
+
+  --cyan-primary: #0080a8;
+  --cyan-secondary: #006687;
+  --cyan-light: #64c8ff;
+  --cyan-dark: #005a7a;
+
+  /* WCAG compliant color variables */
+  --ifm-color-emphasis-0: var(--ifm-color-gray-1000);
+  --ifm-color-emphasis-100: var(--ifm-color-gray-900);
+  --ifm-color-emphasis-200: var(--ifm-color-gray-800);
+  --ifm-color-emphasis-300: var(--ifm-color-gray-700);
+  --ifm-color-emphasis-400: var(--ifm-color-gray-600);
+  --ifm-color-emphasis-500: var(--ifm-color-gray-500);
+  --ifm-color-emphasis-600: var(--ifm-color-gray-400);
+  --ifm-color-emphasis-700: var(--ifm-color-gray-300);
+  --ifm-color-emphasis-800: var(--ifm-color-gray-200);
+  --ifm-color-emphasis-900: var(--ifm-color-gray-100);
+  --ifm-color-emphasis-1000: var(--ifm-color-gray-0);
+
+  /* Focus indicator for accessibility */
+  --ifm-focus-overlay-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Theme-specific variables */
+[data-theme="dark"] {
+  --ifm-color-primary: var(--cyan-primary);
+  --ifm-color-primary-dark: var(--cyan-dark);
+  --ifm-color-primary-darker: var(--cyan-secondary);
+  --ifm-color-primary-darkest: var(--cyan-dark);
+  --ifm-color-primary-light: var(--cyan-light);
+  --ifm-color-primary-lighter: var(--cyan-secondary);
+  --ifm-color-primary-lightest: var(--cyan-light);
+
+  /* WCAG compliant dark theme colors */
+  --ifm-background-color: #1a1a1a;
+  --ifm-background-surface-color: #2d2d2d;
+  --ifm-color-content: #ffffff;
+  --ifm-color-content-secondary: #d0d0d0;
+}
+
+[data-theme="light"] {
+  --ifm-color-primary: var(--copper-primary);
+  --ifm-color-primary-dark: var(--copper-dark);
+  --ifm-color-primary-darker: var(--copper-secondary);
+  --ifm-color-primary-darkest: var(--copper-dark);
+  --ifm-color-primary-light: var(--copper-light);
+  --ifm-color-primary-lighter: var(--copper-secondary);
+  --ifm-color-primary-lightest: var(--copper-light);
+
+  /* WCAG compliant light theme colors */
+  --ifm-background-color: #ffffff;
+  --ifm-background-surface-color: #f8f8f8;
+  --ifm-color-content: #242526;
+  --ifm-color-content-secondary: #525354;
+}
+
+/* Modern, responsive, and WCAG accessible styles */
+/* Ensure proper focus indicators for keyboard navigation */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus,
+[tabindex]:focus {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* High contrast focus for better accessibility */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible),
+[tabindex]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Responsive typography */
+html {
+  font-size: 16px;
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Ensure sufficient color contrast */
+.docusaurus-highlight-code-line {
+  background-color: rgba(0, 0, 0, 0.1);
+  display: block;
+  margin: 0 calc(-1 * var(--ifm-pre-padding));
+  padding: 0 var(--ifm-pre-padding);
+}
+
+[data-theme="dark"] .docusaurus-highlight-code-line {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Accessible navigation */
+.menu {
+  padding: 0.5rem 0;
+}
+
+.menu__list {
+  margin-bottom: 0;
+}
+
+.menu__link {
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+}
+
+/* Better spacing for content */
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.markdown p,
+.markdown ul,
+.markdown ol {
+  margin-bottom: 1rem;
+}
+
+/* Accessible tables */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.markdown table {
+  display: table;
+  width: 100%;
+}
+
+/* Better code block accessibility */
+.prism-code {
+  border-radius: 4px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Accessible buttons */
+.button {
+  border-radius: 4px;
+  font-weight: var(--ifm-font-weight-bold);
+  padding: 0.5rem 1rem;
+  transition: all var(--ifm-transition-fast) var(--ifm-easing);
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive images */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Better heading accessibility */
+.anchor {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 0.5rem);
+}
+
+/* Accessibility improvements for screen readers */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Improved link styles */
+.markdown a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+.markdown a:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* Better form controls */
+input,
+select,
+textarea {
+  padding: 0.5rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+/* Additional custom styles can be added here */
